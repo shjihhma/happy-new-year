@@ -309,9 +309,6 @@
   </div>
 
   <script>
-    /* ============================================================
-       СПИСОК ПРИЗОВ (МЕНЯЙ ТЕКСТ ВНУТРИ КАВЫЧЕК ПОД СЕБЯ)
-       ============================================================ */
     const PRIZES = [
       {
         title: "Любой стикерпак на выбор!",
@@ -335,7 +332,103 @@
       }
     ];
 
-    /* ============================================================
-       НАСТРОЙКИ ТВОЕЙ GOOGLE ФОРМЫ (УЖЕ ВПИСАНО, НЕ ТРОГАЙ)
-       ============================================================ */
-    const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdbC0xNfDiI5rKiQPhzn0geH5LFGVghYGrkS4-5VAfXUlOnOA/viewform?usp=pp_url&entry.518396616=%D0%90%D0%90%D0%90&entry.903307834=%D0%91%D0%91%D0%91";
+    const GOOGLE_FORM_URL = "https://google.com";
+    const ENTRY_NAME_ID = "entry.518396616";
+    const ENTRY_PRIZE_ID = "entry.903307834";
+
+    let currentUser = "";
+    let isOpened = false;
+
+    (function createSnow() {
+      const snowContainer = document.getElementById("snowflakes");
+      const flakes = ["❄", "❅", "❆", "•"];
+      for (let i = 0; i < 38; i++) {
+        const flake = document.createElement("div");
+        flake.className = "snowflake";
+        flake.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+        flake.style.left = Math.random() * 100 + "vw";
+        flake.style.fontSize = (Math.random() * 14 + 10) + "px";
+        flake.style.opacity = Math.random() * 0.7 + 0.3;
+        flake.style.animationDuration = (Math.random() * 6 + 5) + "s";
+        flake.style.animationDelay = (Math.random() * 5) + "s";
+        snowContainer.appendChild(flake);
+      }
+    })();
+
+    window.onload = function() {
+      const savedData = localStorage.getItem("toman_ny_gift_2026");
+      if (savedData) {
+        const parsed = JSON.parse(savedData);
+        currentUser = parsed.name;
+        showAlreadyOpened(parsed.name, parsed.prize);
+      }
+    };
+
+    function goToGift() {
+      const input = document.getElementById("username-input").value.trim();
+      if (!input) {
+        alert("Сначала впиши своё имя!");
+        return;
+      }
+      currentUser = input;
+      document.getElementById("display-name").textContent = "Получатель: " + currentUser;
+      document.getElementById("step-name").classList.add("hidden");
+      document.getElementById("step-gift").classList.remove("hidden");
+    }
+
+    function openGift() {
+      if (isOpened) return;
+      isOpened = true;
+
+      const stage = document.getElementById("gift-stage");
+      stage.classList.add("gift-opened");
+      stage.style.cursor = "default";
+
+      const randomPrize = PRIZES[Math.floor(Math.random() * PRIZES.length)];
+
+      localStorage.setItem("toman_ny_gift_2026", JSON.stringify({
+        name: currentUser,
+        prize: randomPrize
+      }));
+
+      sendToGoogleForm(currentUser, randomPrize.title);
+
+      setTimeout(() => {
+        stage.classList.add("hidden");
+        document.getElementById("gift-heading").textContent = "С Новым годом! 🎉";
+        document.getElementById("gift-sub").textContent = "Сделай скриншот или просто жди — твой приз уже записан.";
+        document.getElementById("prize-title").textContent = randomPrize.title;
+        document.getElementById("prize-desc").textContent = randomPrize.desc;
+        document.getElementById("prize-result").classList.remove("hidden");
+      }, 450);
+    }
+
+    function showAlreadyOpened(name, prize) {
+      isOpened = true;
+      document.getElementById("step-name").classList.add("hidden");
+      document.getElementById("step-gift").classList.remove("hidden");
+      document.getElementById("gift-stage").classList.add("hidden");
+      document.getElementById("display-name").textContent = "Получатель: " + name;
+      document.getElementById("gift-heading").textContent = "Подарок уже открыт!";
+      document.getElementById("gift-sub").textContent = "Твоя попытка зафиксирована.";
+      document.getElementById("prize-title").textContent = prize.title;
+      document.getElementById("prize-desc").textContent = prize.desc;
+      document.getElementById("prize-result").classList.remove("hidden");
+    }
+
+    function sendToGoogleForm(name, prizeTitle) {
+      if (!GOOGLE_FORM_URL || !ENTRY_NAME_ID || !ENTRY_PRIZE_ID) return;
+
+      const formData = new FormData();
+      formData.append(ENTRY_NAME_ID, name);
+      formData.append(ENTRY_PRIZE_ID, prizeTitle);
+
+      fetch(GOOGLE_FORM_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: formData
+      }).catch(err => console.error("Ошибка отправки:", err));
+    }
+  </script>
+</body>
+</html>
