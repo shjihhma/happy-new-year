@@ -332,7 +332,7 @@
       }
     ];
 
-    const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdbC0xNfDiI5rKiQPhzn0geH5LFGVghYGrkS4-5VAfXUlOnOA/viewform?usp=pp_url&entry.518396616=%D0%90%D0%90%D0%90&entry.903307834=%D0%91%D0%91%D0%91";
+    const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdbC0xNfDiI5rKiQPhzn0geH5LFGVghYGrkS4-5VAfXUlOnOA/formResponse";
     const ENTRY_NAME_ID = "entry.518396616";
     const ENTRY_PRIZE_ID = "entry.903307834";
 
@@ -395,8 +395,8 @@
 
       setTimeout(() => {
         stage.classList.add("hidden");
-        document.getElementById("gift-heading").textContent = "С Новым годом! 🎉";
-        document.getElementById("gift-sub").textContent = "Сделай скриншот или просто жди — твой приз уже записан.";
+        document.getElementById("gift-heading").textContent = "С наступающим! 🎉";
+        document.getElementById("gift-sub").textContent = "Поздравляю! Не забудь сделать скриншот";
         document.getElementById("prize-title").textContent = randomPrize.title;
         document.getElementById("prize-desc").textContent = randomPrize.desc;
         document.getElementById("prize-result").classList.remove("hidden");
